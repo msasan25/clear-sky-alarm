@@ -1,0 +1,15 @@
+{
+  "name": "Clear Sky Alarm",
+  "short_name": "Clear Sky",
+  "description": "An alarm that only wakes you when the sky is clear and worth seeing.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070a24",
+  "theme_color": "#0d1240",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

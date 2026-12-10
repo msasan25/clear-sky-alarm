@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1240">
+<meta name="description" content="An alarm that only wakes you when the sky is clear and worth seeing.">
+<title>Clear Sky Alarm</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main class="wrap">
+  <header class="top">
+    <img src="icon.svg" alt="" width="44" height="44">
+    <div><h1>Clear Sky Alarm</h1><p class="muted">Sleep in. Or see magic.</p></div>
+  </header>
+
+  <section class="card" id="locCard">
+    <div class="row between"><h2>Where are you watching from?</h2><span class="pill" id="locName">No location yet</span></div>
+    <div class="row gap">
+      <button class="btn" id="geoBtn" type="button">📍 Use my location</button>
+      <form id="searchForm" class="row gap grow" role="search">
+        <input id="searchIn" type="search" placeholder="Search a place, e.g. Nandi Hills" autocomplete="off" aria-label="Search a place">
+        <button class="btn ghost" type="submit">Search</button>
+      </form>
+    </div>
+    <ul id="results" class="results" hidden></ul>
+  </section>
+
+  <section class="verdict" id="verdict" aria-live="polite">
+    <p class="pre" id="vPre">Tonight</p>
+    <p class="big" id="vBig">—</p>
+    <p class="sub" id="vSub">Pick a location to check tonight's sky.</p>
+    <div class="row gap center" id="vChips"></div>
+  </section>
+
+  <section class="card">
+    <div class="row between"><h2>Tonight's cloud cover</h2><span class="muted" id="winLabel"></span></div>
+    <div id="chart" class="chart" role="img" aria-label="Cloud cover by hour"></div>
+    <p class="muted small">Bars show cloud cover per hour. Green hours are clear enough to watch.</p>
+  </section>
+
+  <section class="card" id="alarmCard">
+    <h2>Your alarm</h2>
+    <div class="grid2">
+      <label>Max cloud cover <output id="cloudOut">30%</output><input id="cloudIn" type="range" min="0" max="80" step="5" value="30"></label>
+      <label>Watch window
+        <span class="row gap"><input id="startIn" type="time" value="22:00"><span>to</span><input id="endIn" type="time" value="05:00"></span>
+      </label>
+    </div>
+    <label class="check"><input id="meteorOnly" type="checkbox"> Only wake me on meteor shower nights</label>
+    <div class="row gap wrap-row">
+      <button class="btn primary" id="armBtn" type="button" disabled>⏰ Arm tonight's alarm</button>
+      <button class="btn ghost" id="icsBtn" type="button" disabled>📅 Add to calendar</button>
+      <button class="btn ghost" id="testBtn" type="button">🔊 Test sound</button>
+    </div>
+    <p class="muted small" id="alarmNote">The alarm rings from this page, so keep it open with your phone plugged in. Or add it to your calendar instead: that works even when the app is closed.</p>
+  </section>
+
+  <section class="card">
+    <h2>Coming up in the sky</h2>
+    <ul class="events" id="events"></ul>
+    <p class="muted small" id="moonLine"></p>
+  </section>
+
+  <footer class="muted small">
+    Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Meteor shower peaks are typical dates and can shift by a day.
+    <br><a href="?demo">Try demo mode</a>
+  </footer>
+</main>
+
+<div class="ring" id="ring" hidden>
+  <div class="ringBox">
+    <p class="big">GO<br>LOOK UP 🌠</p>
+    <p id="ringText">The sky is clear right now.</p>
+    <button class="btn primary" id="stopBtn" type="button">I'm up</button>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
